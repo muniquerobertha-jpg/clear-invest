@@ -1,34 +1,1607 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6c900"><meta name="description" content="A clear, human-readable investment statement demo."><title>ClearStatement — Your money, made clear</title>
-<style>
-:root{--y:#f6c900;--ink:#171717;--muted:#706f68;--paper:#fffefa;--line:#e8e5dc;--green:#177245;--red:#b33b32;--shadow:0 10px 30px #1414140b;--r:18px}*{box-sizing:border-box}body{margin:0;background:#f4f2eb;color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,select{font:inherit}button{cursor:pointer}.shell{max-width:1240px;margin:auto;padding:0 28px 52px}.topbar{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid #ddd9cc}.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:950;letter-spacing:-.04em}.mark{width:35px;height:35px;border:2px solid var(--ink);background:var(--y);border-radius:10px;display:grid;place-items:center}.brand small{display:block;font-size:9px;letter-spacing:.18em;color:#666}.topright{display:flex;gap:9px;align-items:center}.pill{background:#fff;border:1px solid #d9d5c9;border-radius:999px;padding:8px 12px;font-size:11px;font-weight:800}.demo{background:#fff5c5;border-color:#e8ce54}.hero{padding:30px 0 20px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}.eyebrow,.label{font-size:10px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:#777}.hero h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.055em;line-height:1.02;margin:8px 0}.hero p{margin:0;color:#65645d;max-width:600px}.period{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);padding:9px 12px;border-radius:12px;font-size:11px;font-weight:900}.period select{border:0;background:transparent;font-weight:850;outline:none}.grid3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px;margin:12px 0}.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}.balance{background:var(--y);padding:22px 24px;border-color:#e7c000;position:relative;overflow:hidden}.balance:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #0002;border-radius:50%;right:-70px;top:-85px;box-shadow:0 0 0 22px #00008,0 0 0 48px #00006}.big{font-size:clamp(32px,4vw,44px);font-weight:950;letter-spacing:-.06em;margin:8px 0 1px;position:relative;z-index:1}.sub{font-size:12px;font-weight:750;opacity:.8}.metric{padding:20px}.value{font-size:26px;font-weight:950;letter-spacing:-.04em;margin:10px 0 2px}.note{font-size:11px;color:var(--muted)}.positive{color:var(--green)!important}.negative{color:var(--red)!important}.chip{display:inline-block;padding:5px 8px;border-radius:7px;background:#e7f3eb;color:var(--green);font-size:10px;font-weight:900;margin-top:8px}.chip.negative{background:#fae9e7}.narrative{display:grid;grid-template-columns:50px 1fr;gap:15px;padding:18px 20px;background:#1b1b19;color:#fff;border-radius:var(--r);margin-top:14px}.lina{width:46px;height:46px;border-radius:14px;background:var(--y);color:#171717;display:grid;place-items:center;font-size:21px;font-weight:1000}.narrative .tag{color:var(--y);font-size:10px;font-weight:900;letter-spacing:.15em;text-transform:uppercase}.narrative h3{margin:2px 0 5px;font-size:16px}.narrative p{margin:0;color:#d4d2ca;font-size:12px;line-height:1.65}.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:26px 0 12px}.section-head h2{font-size:19px;letter-spacing:-.035em;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:4px 0 0}.badge{background:#171717;color:var(--y);font-size:9px;font-weight:900;letter-spacing:.1em;padding:5px 7px;border-radius:5px}.main{display:grid;grid-template-columns:1.45fr 1fr;gap:14px}.chart,.breakdown,.detail{padding:20px}.charttop{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:850}.legend{font-size:10px;color:#777}.legend:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--y);margin-right:5px}.chartwrap{height:225px;margin-top:12px}.chartwrap svg{width:100%;height:100%;overflow:visible}.axis{display:flex;justify-content:space-between;color:#89877e;font-size:10px;margin-top:4px}.breaklist{display:grid;gap:13px;margin-top:16px}.breakrow{display:grid;grid-template-columns:1fr auto;gap:6px;font-size:11px}.breakrow b{font-variant-numeric:tabular-nums}.track{height:7px;border-radius:99px;background:#eeece4;overflow:hidden;grid-column:1/-1}.fill{height:100%;border-radius:99px;background:var(--y)}.fill.red{background:#d8897f}.reconcile{margin-top:15px;border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;font-size:12px;font-weight:900}.footnote{font-size:10px;color:#77756d;margin:12px 2px 0;line-height:1.55}.details{display:grid;grid-template-columns:1fr 1fr;gap:14px}.detail h3{font-size:14px;margin:0 0 12px}.dline{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #efede6;font-size:11px}.dline:last-child{border:0}.dline span{color:#68675f}.dline b{font-variant-numeric:tabular-nums}.tablepanel{overflow:hidden}.toolbar{padding:15px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.toolbar strong{font-size:13px}.actions{display:flex;gap:8px}.action{border:1px solid #dedbd1;border-radius:9px;background:#fff;padding:8px 11px;font-size:10px;font-weight:900}.action.dark{background:var(--ink);color:#fff;border-color:var(--ink)}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:640px}th,td{text-align:left;padding:12px 15px;border-bottom:1px solid #efede6;font-size:11px}th{background:#faf9f4;color:#77756d;text-transform:uppercase;letter-spacing:.08em;font-size:9px}td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}.ledger{cursor:pointer}.ledger:hover{background:#fff8d9}.type{font-size:9px;font-weight:900;padding:4px 7px;border-radius:6px;background:#f0eee7}.type.fee{background:#fae9e7;color:#963b34}.type.asset{background:#eaf3ec;color:#236c45}.type.fx{background:#fff3c2;color:#765d00}.source{font-size:10px;color:#999}.faq{display:grid;grid-template-columns:1fr 1fr;gap:10px}.faq button{text-align:left;border:1px solid var(--line);background:#fffefa;border-radius:12px;padding:13px;font-size:11px;font-weight:850;display:flex;justify-content:space-between;gap:10px}.faq button:hover{border-color:#d1b000;background:#fff9dc}.answer{display:none;margin-top:10px;padding:14px 16px;border-radius:12px;background:#fff5c5;border:1px solid #ead45c;font-size:11px;line-height:1.65}.answer.show{display:block}.footer{margin-top:30px;border-top:1px solid #dedbd1;padding:17px 0;display:flex;justify-content:space-between;gap:15px;color:#77756d;font-size:10px}.modalbg{display:none;position:fixed;inset:0;background:#0008;z-index:5;align-items:center;justify-content:center;padding:20px}.modalbg.open{display:flex}.modal{width:min(620px,100%);max-height:85vh;overflow:auto;background:#fffefa;border-radius:18px;box-shadow:0 20px 80px #0004}.modalhead{padding:16px 20px;background:var(--y);display:flex;justify-content:space-between;align-items:center}.modalhead h3{margin:0;font-size:15px}.close{border:0;background:#171717;color:#fff;border-radius:8px;width:30px;height:30px;font-weight:900}.modalbody{padding:18px 20px;font-size:12px}.explain{background:#f5f3eb;border-radius:10px;padding:12px;margin-top:12px;color:#555;line-height:1.6}
-@media(max-width:850px){.grid3{grid-template-columns:1fr 1fr}.balance{grid-column:1/-1}.main{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.details{grid-template-columns:1fr}.shell{padding:0 17px 40px}}
-@media(max-width:520px){.topbar{align-items:flex-start}.topright{flex-direction:column;align-items:flex-end}.grid3{gap:9px}.metric{padding:14px}.value{font-size:20px}.balance{padding:18px}.narrative{grid-template-columns:40px 1fr;padding:14px}.lina{width:38px;height:38px}.faq{grid-template-columns:1fr}.chart,.breakdown,.detail{padding:15px}.footer{flex-direction:column}}
-@media print{body{background:#fff}.shell{max-width:none;padding:0}.topbar,.period,.actions,.faq,.footer{display:none!important}.panel{box-shadow:none;break-inside:avoid}}
-</style></head><body><main class="shell">
-<header class="topbar"><div class="brand"><div class="mark">↗</div><div>CLEARSTATEMENT<small>YOUR MONEY, MADE CLEAR</small></div></div><div class="topright"><span class="pill demo">FICTIONAL DEMO DATA</span><span class="pill">Investor view · Alex Morgan</span></div></header>
-<section class="hero"><div><div class="eyebrow">Your monthly investment statement</div><h1>Know what changed.<br>Understand why.</h1><p>No financial jargon. Just the numbers that matter, with every result connected to its source.</p></div><label class="period">REPORTING MONTH <select id="monthSelect" aria-label="Select reporting month"></select></label></section>
-<section class="grid3" aria-label="Monthly summary"><article class="panel balance"><div class="label">Your total investment value</div><div class="big" id="balance"></div><div class="sub" id="usdBalance"></div></article><article class="panel metric"><div class="label">Change this month</div><div class="value" id="monthlyChange"></div><div class="note" id="monthlyChangeNote"></div><div class="chip" id="changeChip"></div></article><article class="panel metric"><div class="label">Your investment value in USD</div><div class="value" id="usdNav"></div><div class="note" id="unitsNote"></div><div class="note" id="fxNote"></div></article></section>
-<section class="narrative" aria-live="polite"><div class="lina">L</div><div><div class="tag">Lina · Your statement guide</div><h3 id="linaTitle"></h3><p id="linaText"></p></div></section>
-<div class="section-head"><div><h2>What changed, and why</h2><p>Your monthly result is separated into five clear parts.</p></div><span class="badge">FULL RECONCILIATION</span></div>
-<section class="main"><article class="panel chart"><div class="charttop">Portfolio value over 12 months <span class="legend">Portfolio value · BRL</span></div><div class="chartwrap"><svg id="portfolioChart" viewBox="0 0 700 230" role="img" aria-label="Portfolio value over 12 months"></svg></div><div class="axis"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Dec</span></div></article><article class="panel breakdown"><div class="charttop">Monthly result breakdown <span id="breakMonth" class="note"></span></div><div class="breaklist" id="breakdown"></div><div class="reconcile"><span>Net change this month</span><b id="netChange"></b></div><p class="footnote">Green adds value. Red reduces value. Deposits and withdrawals are separate from investment performance.</p></article></section>
-<div class="section-head"><div><h2>Where each number comes from</h2><p>Open any source line to see its explanation and calculation.</p></div><button class="action" id="showAllSources">View source lines ↓</button></div>
-<section class="details"><article class="panel detail"><h3>Investment snapshot</h3><div id="snapshot"></div></article><article class="panel detail"><h3>Fees you paid</h3><div id="feesDetail"></div></article></section>
-<div class="section-head" id="sourceSection"><div><h2>Statement source lines</h2><p>Seven traceable entries for the selected month. Select a row for details.</p></div></div>
-<section class="panel tablepanel"><div class="toolbar"><strong id="ledgerTitle"></strong><div class="actions"><button class="action" id="csvBtn">Download CSV</button><button class="action dark" id="printBtn">Print statement</button></div></div><div class="scroll"><table><thead><tr><th>Date</th><th>Source ID</th><th>Activity</th><th>Details</th><th>Amount (BRL)</th></tr></thead><tbody id="ledgerBody"></tbody></table></div></section>
-<p class="footnote">Source IDs connect each displayed amount to a specific entry in this fictional statement dataset. Investment performance and currency effects are calculated valuation entries, not cash deposits or withdrawals.</p>
-<div class="section-head"><div><h2>Ask Lina</h2><p>Choose a question to get a plain-language answer backed by this month's data.</p></div></div><section class="faq" id="questions"><button data-q="why">Why did my investment value change? <span>↗</span></button><button data-q="fees">How much did I pay in fees? <span>↗</span></button><button data-q="currency">How much came from the exchange rate? <span>↗</span></button><button data-q="performance">How did my investments perform? <span>↗</span></button></section><div class="answer" id="answer" aria-live="polite"></div>
-<footer class="footer"><span>ClearStatement · A human-first investment statement experience</span><span>Demo only · Fictional investor and transactions · Not investment advice</span></footer></main>
-<div class="modalbg" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modalhead"><h3 id="modalTitle">Source line details</h3><button class="close" id="closeModal" aria-label="Close">×</button></div><div class="modalbody" id="modalBody"></div></div></div>
-<script>
-const DATA=[{"month":"January","monthShort":"Jan","monthIndex":0,"opening":484877.68,"closing":493313.43,"openingUSD":96975.54,"closingUSD":99058.92,"fx":4.98,"previousFx":5.0,"navUSD":9.8139,"previousNavUSD":9.6976,"units":10093.7117,"previousUnits":10000.0,"asset":5818.53,"fxEffect":-1962.78,"contribution":5000,"withdrawal":0,"managementFee":-340,"custodyFee":-55,"tax":-25,"fees":-420,"change":8435.75,"changePct":1.7397686773290948,"ledger":[{"id":"01-01","date":"2025-01-28","type":"Investment performance","detail":"Portfolio value change before currency conversion","amount":5818.53,"currency":"BRL","effect":"asset"},{"id":"01-02","date":"2025-01-28","type":"Exchange-rate effect","detail":"USD/BRL moved from 5.00 to 4.98","amount":-1962.78,"currency":"BRL","effect":"fx"},{"id":"01-03","date":"2025-01-12","type":"Contribution","detail":"Cash added to the investment account","amount":5000,"currency":"BRL","effect":"contribution"},{"id":"01-04","date":"2025-01-18","type":"Withdrawal","detail":"Cash withdrawn from the investment account","amount":0,"currency":"BRL","effect":"withdrawal"},{"id":"01-05","date":"2025-01-28","type":"Management fee","detail":"Monthly portfolio management charge","amount":-340,"currency":"BRL","effect":"fee"},{"id":"01-06","date":"2025-01-28","type":"Custody fee","detail":"Monthly custody and safekeeping charge","amount":-55,"currency":"BRL","effect":"fee"},{"id":"01-07","date":"2025-01-28","type":"Tax","detail":"Tax withheld on the investment account","amount":-25,"currency":"BRL","effect":"fee"}]},{"month":"February","monthShort":"Feb","monthIndex":1,"opening":493313.43,"closing":488825.1,"openingUSD":99058.92,"closingUSD":96797.05,"fx":5.05,"previousFx":4.98,"navUSD":9.6373,"previousNavUSD":9.8139,"units":10044.0284,"previousUnits":10093.7117,"asset":-8879.64,"fxEffect":6809.31,"contribution":0,"withdrawal":-2000,"managementFee":-338,"custodyFee":-55,"tax":-25,"fees":-418,"change":-4488.33,"changePct":-0.9098333284784077,"ledger":[{"id":"02-01","date":"2025-02-28","type":"Investment performance","detail":"Portfolio value change before currency conversion","amount":-8879.64,"currency":"BRL","effect":"asset"},{"id":"02-02","date":"2025-02-28","type":"Exchange-rate effect","detail":"USD/BRL moved from 4.98 to 5.05","amount":6809.31,"currency":"BRL","effect":"fx"},{"id":"02-03","date":"2025-02-12","type":"Contribution","detail":"Cash added to the investment account","amount":0,"currency":"BRL","effect":"contribution"},{"id":"02-04","date":"2025-02-18","type":"Withdrawal","detail":"Cash withdrawn from the investment account","amount":-2000,"currency":"BRL","effect":"withdrawal"},{"id":"02-05","date":"2025-02-28","type":"Management fee","detail":"Monthly portfolio management charge","amount":-338,"currency":"BRL","effect":"fee"},{"id":"02-06","date":"2025-02-28","type":"Custody fee","detail":"Monthly custody and safekeeping charge","amount":-55,"currency":"BRL","effect":"fee"},{"id":"02-07","date":"2025-02-28","type":"Tax","detail":"Tax withheld on the investment account","amount":-25,"currency":"BRL","effect":"fee"}]},{"month":"March","monthShort":"Mar","monthIndex":2,"opening":488825.1,"closing":515060.92,"openingUSD":96797.05,"closingUSD":100597.84,"fx":5.12,"previousFx":5.05,"navUSD":9.8782,"previousNavUSD":9.6373,"units":10183.8169,"previousUnits":10044.0284,"asset":12220.63,"fxEffect":6945.19,"contribution":7500,"withdrawal":0,"managementFee":-350,"custodyFee":-55,"tax":-25,"fees":-430,"change":26235.82,"changePct":5.3671180141936246,"ledger":[{"id":"03-01","date":"2025-03-28","type":"Investment performance","detail":"Portfolio value change before currency conversion","amount":12220.63,"currency":"BRL","effect":"asset"},{"id":"03-02","date":"2025-03-28","type":"Exchange-rate effect","detail":"USD/BRL moved from 5.05 to 5.12","amount":6945.19,"currency":"BRL","effect":"fx"},{"id":"03-03","date":"2025-03-12","type":"Contribution","detail":"Cash added to the investment account","amount":7500,"currency":"BRL","effect":"contribution"},{"id":"03-04","date":"2025-03-18","type":"Withdrawal","detail":"Cash withdrawn from the investment account","amount":0,"currency":"BRL","effect":"withdrawal"},{"id":"03-05","date":"2025-03-28","type":"Management fee","detail":"Monthly portfolio management charge","amount":-350,"currency":"BRL","effect":"fee"},{"id":"03-06","date":"2025-03-28","type":"Custody fee","detail":"Monthly custody and safekeeping charge","amount":-55,"currency":"BRL","effect":"fee"},{"id":"03-07","date":"2025-03-28","type":"Tax","detail":"Tax withheld on the investment account","amount":-25,"currency":"BRL","effect":"fee"}]},{"month":"April","monthShort":"Apr","monthIndex":3,"opening":515060.92,"closing":515201.34,"openingUSD":100597.84,"closingUSD":101417.59,"fx":5.08,"previousFx":5.12,"navUSD":9.9671,"previousNavUSD":9.8782,"units":10175.2257,"previousUnits":10183.8169,"asset":4635.55,"fxEffect":-4060.13,"contribution":0,"withdrawal":0,"managementFee":-355,"custodyFee":-55,"tax":-25,"fees":-435,"change":140.42,"changePct":0.02726279446710886,"ledger":[{"id":"04-01","date":"2025-04-28","type":"Investment performance","detail":"Portfolio value change before currency conversion","amount":4635.55,"currency":"BRL","effect":"asset"},{"id":"04-02","date":"2025-04-28","type":"Exchange-rate effect","detail":"USD/BRL moved from 5.12 to 5.08","amount":-4060.13,"currency":"BRL","effect":"fx"},{"id":"04-03","date":"2025-04-12","type":"Contribution","detail":"Cash added to the investment account","amount":0,"currency":"BRL","effect":"contribution"},{"id":"04-04","date":"2025-04-18","type":"Withdrawal","detail":"Cash withdrawn from the investment account","amount":0,"currency":"BRL","effect":"withdrawal"},{"id":"04-05","date":"2025-04-28","type":"Management fee","detail":"Monthly portfolio management charge","amount":-355,"currency":"BRL","effect":"fee"},{"id":"04-06","date":"2025-04-28","type":"Custody fee","detail":"Monthly custody and safekeeping charge","amount":-55,"currency":"BRL","effect":"fee"},{"id":"04-07","date":"2025-04-28","type":"Tax","detail":"Tax withheld on the investment account","amount":-25,"currency":"BRL","effect":"fee"}]},{"month":"May","monthShort":"May","monthIndex":4,"opening":515201.34,"closing":521060.3,"openingUSD":101417.59,"closingUSD":100590.79,"fx":5.18,"previousFx":5.08,"navUSD":9.8276,"previousNavUSD":9.9671,"units":10235.5713,"previousUnits":10175.2257,"asset":-7212.82,"fxEffect":9999.78,"contribution":5000,"withdrawal":-1500,"managementFee":-348,"custodyFee":-55,"tax":-25,"fees":-428,"change":5858.96,"changePct":1.1372175390692887,"ledger":[{"id":"05-01","date":"2025-05-28","type":"Investment performance","detail":"Portfolio value change before currency conversion","amount":-7212.82,"currency":"BRL","effect":"asset"},{"id":"05-02","date":"2025-05-28","type":"Exchange-rate effect","detail":"USD/BRL moved from 5.08 to 5.18","amount":9999.78,"currency":"BRL","effect":"fx"},{"id":"05-03","date":"2025-05-12","type":"Contribution","detail":"Cash added to the investment account","amount":5000,"currency":"BRL","effect":"contribution"},{"id":"05-04","date":"2025-05-18","type":"Withdrawal","detail":"Cash withdrawn from the investment account","amount":-1500,"currency":"BRL","effect":"withdrawal"},{"id":"05-05","date":"2025-05-28","type":"Management fee","detail":"Monthly portfolio management charge","amount":-348,"currency":"BRL","effect":"fee"},{"id":"05-06","date":"2025-05-28","type":"Custody fee","detail":"Monthly custody and safekeeping charge","amount":-55,"currency":"BRL","effect":"fee"},{"id":"05-07","date":"2025-05-28","type":"Tax","detail":"Tax withheld on the investment account","amount":-25,"currency":"BRL","effect":"fee"}]},{"month":"June","monthShort":"Jun","monthIndex":5,"opening":521060.3,"closing":537722.76,"openingUSD":100590.79,"closingUSD":102618.85,"fx":5.24,"previousFx":5.18,"navUSD":10.0339,"previousNavUSD":9.8276,"units":10227.1648,"previousUnits":10235.5713,"asset":10942.27,"fxEffect":6162.19,"contribution":0,"withdrawal":0,"managementFee":-362,"custodyFee":-55,"tax":-25,"fees":-442,"change":16662.46,"changePct":3.19779879603186,"ledger":[{"id":"06-01","date":"2025-06-28","type":"Investment performance","detail":"Portfolio value change before currency conversion","amount":10942.27,"currency":"BRL","effect":"asset"},{"id":"06-02","date":"2025-06-28","type":"Exchange-rate effect","detail":"USD/BRL moved from 5.18 to 5.24","amount":6162.19,"currency":"BRL","effect":"fx"},{"id":"06-03","date":"2025-06-12","type":"Contribution","detail":"Cash added to the investment account","amount":0,"currency":"BRL","effect":"contribution"},{"id":"06-04","date":"2025-06-18","type":"Withdrawal","detail":"Cash withdrawn from the investment account","amount":0,"currency":"BRL","effect":"withdrawal"},{"id":"06-05","date":"2025-06-28","type":"Management fee","detail":"Monthly portfolio management charge","amount":-362,"currency":"BRL","effect":"fee"},{"id":"06-06","date":"2025-06-28","type":"Custody fee","detail":"Monthly custody and safekeeping charge","amount":-55,"currency":"BRL","effect":"fee"},{"id":"06-07","date":"2025-06-28","type":"Tax","detail":"Tax withheld on the investment account","amount":-25,"currency":"BRL","effect":"fee"}]},{"month":"July","monthShort":"Jul","monthIndex":6,"opening":537722.76,"closing":547535.46,"openingUSD":102618.85,"closingUSD":106111.52,"fx":5.16,"previousFx":5.24,"navUSD":10.1945,"previousNavUSD":10.0339,"units":10408.7113,"previousUnits":10227.1648,"asset":8603.56,"fxEffect":-8340.86,"contribution":10000,"withdrawal":0,"managementFee":-370,"custodyFee":-55,"tax":-25,"fees":-450,"change":9812.7,"changePct":1.824862313806468,"ledger":[{"id":"07-01","date":"2025-07-28","type":"Investment performance","detail":"Portfolio value change before currency conversion","amount":8603.56,"currency":"BRL","effect":"asset"},{"id":"07-02","date":"2025-07-28","type":"Exchange-rate effect","detail":"USD/BRL moved from 5.24 to 5.16","amount":-8340.86,"currency":"BRL","effect":"fx"},{"id":"07-03","date":"2025-07-12","type":"Contribution","detail":"Cash added to the investment account","amount":10000,"currency":"BRL","effect":"contribution"},{"id":"07-04","date":"2025-07-18","type":"Withdrawal","detail":"Cash withdrawn from the investment account","amount":0,"currency":"BRL","effect":"withdrawal"},{"id":"07-05","date":"2025-07-28","type":"Management fee","detail":"Monthly portfolio management charge","amount":-370,"currency":"BRL","effect":"fee"},{"id":"07-06","date":"2025-07-28","type":"Custody fee","detail":"Monthly custody and safekeeping charge","amount":-55,"currency":"BRL","effect":"fee"},{"id":"07-07","date":"2025-07-28","type":"Tax","detail":"Tax withheld on the investment account","amount":-25,"currency":"BRL","effect":"fee"}]},{"month":"August","monthShort":"Aug","monthIndex":7,"opening":547535.46,"closing":538271.3,"openingUSD":106111.52,"closingUSD":103117.11,"fx":5.22,"previousFx":5.16,"navUSD":9.9702,"previousNavUSD":10.1945,"units":10342.5179,"previousUnits":10408.7113,"asset":-12045.78,"fxEffect":6226.62,"contribution":0,"withdrawal":-3000,"managementFee":-365,"custodyFee":-55,"tax":-25,"fees":-445,"change":-9264.16,"changePct":-1.6919744339480771,"ledger":[{"id":"08-01","date":"2025-08-28","type":"Investment performance","detail":"Portfolio value change before currency conversion","amount":-12045.78,"currency":"BRL","effect":"asset"},{"id":"08-02","date":"2025-08-28","type":"Exchange-rate effect","detail":"USD/BRL moved from 5.16 to 5.22","amount":6226.62,"currency":"BRL","effect":"fx"},{"id":"08-03","date":"2025-08-12","type":"Contribution","detail":"Cash added to the investment account","amount":0,"currency":"BRL","effect":"contribution"},{"id":"08-04","date":"2025-08-18","type":"Withdrawal","detail":"Cash withdrawn from the investment account","amount":-3000,"currency":"BRL","effect":"withdrawal"},{"id":"08-05","date":"2025-08-28","type":"Management fee","detail":"Monthly portfolio management charge","amount":-365,"currency":"BRL","effect":"fee"},{"id":"08-06","date":"2025-08-28","type":"Custody fee","detail":"Monthly custody and safekeeping charge","amount":-55,"currency":"BRL","effect":"fee"},{"id":"08-07","date":"2025-08-28","type":"Tax","detail":"Tax withheld on the investment account","amount":-25,"currency":"BRL","effect":"fee"}]},{"month":"September","monthShort":"Sep","monthIndex":8,"opening":538271.3,"closing":561449.56,"openingUSD":103117.11,"closingUSD":105933.88,"fx":5.3,"previousFx":5.22,"navUSD":10.1596,"previousNavUSD":9.9702,"units":10426.9251,"previousUnits":10342.5179,"asset":10227.15,"fxEffect":8406.11,"contribution":5000,"withdrawal":0,"managementFee":-375,"custodyFee":-55,"tax":-25,"fees":-455,"change":23178.26,"changePct":4.306055329347858,"ledger":[{"id":"09-01","date":"2025-09-28","type":"Investment performance","detail":"Portfolio value change before currency conversion","amount":10227.15,"currency":"BRL","effect":"asset"},{"id":"09-02","date":"2025-09-28","type":"Exchange-rate effect","detail":"USD/BRL moved from 5.22 to 5.30","amount":8406.11,"currency":"BRL","effect":"fx"},{"id":"09-03","date":"2025-09-12","type":"Contribution","detail":"Cash added to the investment account","amount":5000,"currency":"BRL","effect":"contribution"},{"id":"09-04","date":"2025-09-18","type":"Withdrawal","detail":"Cash withdrawn from the investment account","amount":0,"currency":"BRL","effect":"withdrawal"},{"id":"09-05","date":"2025-09-28","type":"Management fee","detail":"Monthly portfolio management charge","amount":-375,"currency":"BRL","effect":"fee"},{"id":"09-06","date":"2025-09-28","type":"Custody fee","detail":"Monthly custody and safekeeping charge","amount":-55,"currency":"BRL","effect":"fee"},{"id":"09-07","date":"2025-09-28","type":"Tax","detail":"Tax withheld on the investment account","amount":-25,"currency":"BRL","effect":"fee"}]},{"month":"October","monthShort":"Oct","monthIndex":9,"opening":561449.56,"closing":562920.85,"openingUSD":105933.88,"closingUSD":107223.02,"fx":5.25,"previousFx":5.3,"navUSD":10.2917,"previousNavUSD":10.1596,"units":10418.3744,"previousUnits":10426.9251,"asset":7298.84,"fxEffect":-5365.55,"contribution":0,"withdrawal":0,"managementFee":-382,"custodyFee":-55,"tax":-25,"fees":-462,"change":1471.29,"changePct":0.2620520354490971,"ledger":[{"id":"10-01","date":"2025-10-28","type":"Investment performance","detail":"Portfolio value change before currency conversion","amount":7298.84,"currency":"BRL","effect":"asset"},{"id":"10-02","date":"2025-10-28","type":"Exchange-rate effect","detail":"USD/BRL moved from 5.30 to 5.25","amount":-5365.55,"currency":"BRL","effect":"fx"},{"id":"10-03","date":"2025-10-12","type":"Contribution","detail":"Cash added to the investment account","amount":0,"currency":"BRL","effect":"contribution"},{"id":"10-04","date":"2025-10-18","type":"Withdrawal","detail":"Cash withdrawn from the investment account","amount":0,"currency":"BRL","effect":"withdrawal"},{"id":"10-05","date":"2025-10-28","type":"Management fee","detail":"Monthly portfolio management charge","amount":-382,"currency":"BRL","effect":"fee"},{"id":"10-06","date":"2025-10-28","type":"Custody fee","detail":"Monthly custody and safekeeping charge","amount":-55,"currency":"BRL","effect":"fee"},{"id":"10-07","date":"2025-10-28","type":"Tax","detail":"Tax withheld on the investment account","amount":-25,"currency":"BRL","effect":"fee"}]},{"month":"November","monthShort":"Nov","monthIndex":10,"opening":562920.85,"closing":576096.01,"openingUSD":107223.02,"closingUSD":107681.5,"fx":5.35,"previousFx":5.25,"navUSD":10.2094,"previousNavUSD":10.2917,"units":10547.3011,"previousUnits":10418.3744,"asset":-4503.37,"fxEffect":10636.53,"contribution":7500,"withdrawal":0,"managementFee":-378,"custodyFee":-55,"tax":-25,"fees":-458,"change":13175.16,"changePct":2.3404995569092883,"ledger":[{"id":"11-01","date":"2025-11-28","type":"Investment performance","detail":"Portfolio value change before currency conversion","amount":-4503.37,"currency":"BRL","effect":"asset"},{"id":"11-02","date":"2025-11-28","type":"Exchange-rate effect","detail":"USD/BRL moved from 5.25 to 5.35","amount":10636.53,"currency":"BRL","effect":"fx"},{"id":"11-03","date":"2025-11-12","type":"Contribution","detail":"Cash added to the investment account","amount":7500,"currency":"BRL","effect":"contribution"},{"id":"11-04","date":"2025-11-18","type":"Withdrawal","detail":"Cash withdrawn from the investment account","amount":0,"currency":"BRL","effect":"withdrawal"},{"id":"11-05","date":"2025-11-28","type":"Management fee","detail":"Monthly portfolio management charge","amount":-378,"currency":"BRL","effect":"fee"},{"id":"11-06","date":"2025-11-28","type":"Custody fee","detail":"Monthly custody and safekeeping charge","amount":-55,"currency":"BRL","effect":"fee"},{"id":"11-07","date":"2025-11-28","type":"Tax","detail":"Tax withheld on the investment account","amount":-25,"currency":"BRL","effect":"fee"}]},{"month":"December","monthShort":"Dec","monthIndex":11,"opening":576096.01,"closing":594670.92,"openingUSD":107681.5,"closingUSD":109717.88,"fx":5.42,"previousFx":5.35,"navUSD":10.4544,"previousNavUSD":10.2094,"units":10494.8858,"previousUnits":10547.3011,"asset":13826.3,"fxEffect":7718.61,"contribution":0,"withdrawal":-2500,"managementFee":-390,"custodyFee":-55,"tax":-25,"fees":-470,"change":18574.91,"changePct":3.22427332902375,"ledger":[{"id":"12-01","date":"2025-12-28","type":"Investment performance","detail":"Portfolio value change before currency conversion","amount":13826.3,"currency":"BRL","effect":"asset"},{"id":"12-02","date":"2025-12-28","type":"Exchange-rate effect","detail":"USD/BRL moved from 5.35 to 5.42","amount":7718.61,"currency":"BRL","effect":"fx"},{"id":"12-03","date":"2025-12-12","type":"Contribution","detail":"Cash added to the investment account","amount":0,"currency":"BRL","effect":"contribution"},{"id":"12-04","date":"2025-12-18","type":"Withdrawal","detail":"Cash withdrawn from the investment account","amount":-2500,"currency":"BRL","effect":"withdrawal"},{"id":"12-05","date":"2025-12-28","type":"Management fee","detail":"Monthly portfolio management charge","amount":-390,"currency":"BRL","effect":"fee"},{"id":"12-06","date":"2025-12-28","type":"Custody fee","detail":"Monthly custody and safekeeping charge","amount":-55,"currency":"BRL","effect":"fee"},{"id":"12-07","date":"2025-12-28","type":"Tax","detail":"Tax withheld on the investment account","amount":-25,"currency":"BRL","effect":"fee"}]}];const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'BRL'}).format(n);const usd=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);const signed=n=>(n>=0?'+':'−')+money(Math.abs(n));const pct=n=>`${n>=0?'+':''}${n.toFixed(2)}%`;const $=id=>document.getElementById(id);let selected=DATA.length-1;function d(){return DATA[selected]}
-function render(){const x=d(),change=x.change;$('balance').textContent=money(x.closing);$('usdBalance').textContent=`≈ ${usd(x.closingUSD)} USD`;$('monthlyChange').textContent=signed(change);$('monthlyChange').className='value '+(change>=0?'positive':'negative');$('monthlyChangeNote').textContent=`${pct(x.changePct)} compared with ${money(x.opening)} at the start of the month`;$('changeChip').textContent=change>=0?'↑ Positive month':'↓ Negative month';$('changeChip').className='chip '+(change<0?'negative':'');$('usdNav').textContent=usd(x.navUSD);$('unitsNote').textContent=`${x.units.toLocaleString('en-US',{minimumFractionDigits:4,maximumFractionDigits:4})} investment units`;$('fxNote').textContent=`USD/BRL exchange rate: R$ ${x.fx.toFixed(2)}`;$('linaTitle').textContent=`${x.month} in three sentences`;$('linaText').textContent=`Your investment value ${change>=0?'increased':'decreased'} by ${money(Math.abs(change))} (${pct(x.changePct)}) this month. Investment performance ${x.asset>=0?'added':'reduced'} value by ${money(Math.abs(x.asset))}, while the exchange rate ${x.fxEffect>=0?'added':'reduced'} value by ${money(Math.abs(x.fxEffect))}. You added ${money(x.contribution)}, withdrew ${money(Math.abs(x.withdrawal))}, and paid ${money(Math.abs(x.fees))} in fees and taxes.`;$('breakMonth').textContent=x.month;
-const parts=[['Investment performance',x.asset],['Exchange-rate effect',x.fxEffect],['Money added',x.contribution],['Money withdrawn',x.withdrawal],['Fees and taxes',x.fees]],max=Math.max(1,...parts.map(p=>Math.abs(p[1])));$('breakdown').innerHTML=parts.map(([name,val])=>`<div class="breakrow"><span>${name}</span><b class="${val<0?'negative':val>0?'positive':''}">${signed(val)}</b><div class="track"><div class="fill ${val<0?'red':''}" style="width:${Math.max(2,Math.abs(val)/max*100)}%"></div></div></div>`).join('');$('netChange').textContent=signed(change);$('netChange').className=change>=0?'positive':'negative';
-$('snapshot').innerHTML=[['Opening value',money(x.opening)],['Closing value',money(x.closing)],['Opening unit price',usd(x.previousNavUSD)],['Closing unit price',usd(x.navUSD)],['Units held',x.units.toLocaleString('en-US',{minimumFractionDigits:4,maximumFractionDigits:4})],['USD/BRL rate',`R$ ${x.fx.toFixed(2)}`]].map(a=>`<div class="dline"><span>${a[0]}</span><b>${a[1]}</b></div>`).join('');
-$('feesDetail').innerHTML=[['Management fee',x.managementFee],['Custody fee',x.custodyFee],['Tax withheld',x.tax],['Total paid',x.fees]].map(a=>`<div class="dline"><span>${a[0]}</span><b class="negative">${money(Math.abs(a[1]))}</b></div>`).join('');
-$('ledgerTitle').textContent=`${x.month} · Source activity`;$('ledgerBody').innerHTML=x.ledger.map((r,i)=>`<tr class="ledger" data-index="${i}"><td>${new Date(r.date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'2-digit',year:'numeric'})}</td><td><span class="source">${r.id}</span></td><td><span class="type ${r.effect}">${r.type}</span></td><td>${r.detail}</td><td class="${r.amount<0?'negative':r.amount>0?'positive':''}">${signed(r.amount)}</td></tr>`).join('');drawChart();$('answer').classList.remove('show')}
-function drawChart(){const svg=$('portfolioChart'),v=DATA.map(x=>x.closing),min=Math.min(...v)*.985,max=Math.max(...v)*1.015,X=i=>30+i*640/(v.length-1),Y=n=>190-(n-min)/(max-min)*160,pts=v.map((n,i)=>`${X(i)},${Y(n)}`).join(' '),grid=[0,1,2,3].map(i=>{let yy=25+i*53,val=max-(max-min)*i/3;return `<line x1="28" y1="${yy}" x2="680" y2="${yy}" stroke="#ece9df" stroke-dasharray="3 5"/><text x="25" y="${yy-5}" text-anchor="end" font-size="9" fill="#96938a">${(val/1000).toFixed(0)}k</text>`}).join(''),cx=X(selected),cy=Y(d().closing);svg.innerHTML=`${grid}<polygon points="${X(0)},190 ${pts} ${X(v.length-1)},190" fill="#f6c900" opacity=".16"/><polyline points="${pts}" fill="none" stroke="#d3ad00" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>${v.map((n,i)=>`<circle cx="${X(i)}" cy="${Y(n)}" r="${i===selected?6:3.3}" fill="${i===selected?'#171717':'#f6c900'}" stroke="#fff" stroke-width="1.5"/>`).join('')}<line x1="${cx}" y1="${cy}" x2="${cx}" y2="190" stroke="#171717" stroke-dasharray="3 4" opacity=".4"/><rect x="${Math.min(590,Math.max(35,cx-55))}" y="${Math.max(2,cy-32)}" width="112" height="23" rx="6" fill="#171717"/><text x="${Math.min(646,Math.max(91,cx))}" y="${Math.max(17,cy-17)}" text-anchor="middle" font-size="10" font-weight="800" fill="#f6c900">${money(d().closing)}</text>`}
-function openSource(r){const x=d(),formula={asset:`Opening USD value × monthly unit-price return × opening exchange rate. The unit price moved from ${usd(x.previousNavUSD)} to ${usd(x.navUSD)}.`,fx:`Opening USD value × exchange-rate movement, adjusted for this month's investment return. The rate moved from R$ ${x.previousFx.toFixed(2)} to R$ ${x.fx.toFixed(2)} per USD.`,contribution:'Cash deposited into the investment account. It increases the balance but is not investment profit.',withdrawal:'Cash taken out of the investment account. It reduces the balance but is not an investment loss.',fee:'A charge deducted from the account. Total fees include management, custody, and tax entries.'};$('modalTitle').textContent=r.type;$('modalBody').innerHTML=`<span class="badge">SOURCE ${r.id}</span><p><b>${r.date}</b> · ${r.detail}</p><h2 style="font-size:27px;margin:12px 0">${signed(r.amount)}</h2><div class="explain"><b>What this means</b><br>${formula[r.effect]}</div><div class="explain"><b>How it affects your statement</b><br>This amount is included in the monthly reconciliation. It is not hidden or estimated.</div>`;$('modalBackdrop').classList.add('open')}
-$('monthSelect').innerHTML=DATA.map((x,i)=>`<option value="${i}">${x.month} 2025</option>`).join('');$('monthSelect').value=selected;$('monthSelect').addEventListener('change',e=>{selected=+e.target.value;render()});$('ledgerBody').addEventListener('click',e=>{let tr=e.target.closest('tr[data-index]');if(tr)openSource(d().ledger[+tr.dataset.index])});$('closeModal').onclick=()=>$('modalBackdrop').classList.remove('open');$('modalBackdrop').onclick=e=>{if(e.target===$('modalBackdrop'))$('modalBackdrop').classList.remove('open')};$('showAllSources').onclick=()=>$('sourceSection').scrollIntoView({behavior:'smooth'});$('printBtn').onclick=()=>window.print();
-$('csvBtn').onclick=()=>{let rows=[['Date','Source ID','Activity','Details','Amount (BRL)'],...d().ledger.map(r=>[r.date,r.id,r.type,r.detail,r.amount.toFixed(2)])],csv=rows.map(row=>row.map(v=>`"${String(v).replaceAll('"','""')}"`).join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=`clearstatement-${d().month.toLowerCase()}-2025.csv`;a.click();URL.revokeObjectURL(a.href)};
-const answers={why:x=>`Your balance changed by ${signed(x.change)}. Investment performance contributed ${signed(x.asset)} and the exchange-rate effect contributed ${signed(x.fxEffect)}. Contributions were ${signed(x.contribution)}, withdrawals were ${signed(x.withdrawal)}, and fees and taxes were ${signed(x.fees)}. See source IDs ${x.ledger.map(r=>r.id).join(', ')}.`,fees:x=>`You paid ${money(Math.abs(x.fees))}: ${money(Math.abs(x.managementFee))} management fee, ${money(Math.abs(x.custodyFee))} custody fee, and ${money(Math.abs(x.tax))} tax. Source lines ${x.ledger.slice(4).map(r=>r.id).join(', ')}.`,currency:x=>`The exchange-rate effect was ${signed(x.fxEffect)}. USD/BRL moved from R$ ${x.previousFx.toFixed(2)} to R$ ${x.fx.toFixed(2)}. This is separate from investment performance. Source line ${x.ledger[1].id}.`,performance:x=>`The unit price ${x.asset>=0?'increased':'decreased'} from ${usd(x.previousNavUSD)} to ${usd(x.navUSD)} (${pct((x.navUSD/x.previousNavUSD-1)*100)}). This created an asset effect of ${signed(x.asset)} in BRL. Source line ${x.ledger[0].id}.`};document.querySelectorAll('#questions button').forEach(b=>b.onclick=()=>{$('answer').textContent=answers[b.dataset.q](d());$('answer').classList.add('show')});render();
-</script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Understand your investments in 30 seconds. A fictional, traceable 12-month statement demonstration.">
+  <meta name="theme-color" content="#f6f8f5">
+  <title>CLEAR INVEST | Your investments. Finally clear.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #14251f;
+      --muted: #718078;
+      --line: #e7ece8;
+      --paper: #f6f8f5;
+      --white: #ffffff;
+      --green: #176b4b;
+      --dark-green: #173e30;
+      --mint: #e7f4ec;
+      --red: #b84c4c;
+      --gold: #c69b52;
+      --blue: #5b91c5;
+      --purple: #9a83bd;
+      --rose: #d87979;
+      --shadow: 0 18px 50px rgba(24, 59, 42, 0.05);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    button,
+    select {
+      font: inherit;
+    }
+
+    button:focus-visible,
+    select:focus-visible {
+      outline: 3px solid rgba(23, 107, 75, 0.3);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(100% - 56px, 1440px);
+      margin-inline: auto;
+    }
+
+    .top {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font: 800 21px Manrope, sans-serif;
+      letter-spacing: -0.8px;
+    }
+
+    .brand span {
+      color: var(--green);
+    }
+
+    .mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--green);
+      color: white;
+      font: 800 20px Manrope, sans-serif;
+    }
+
+    .topright {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .pill {
+      padding: 8px 13px;
+      border: 1px solid #dbe8df;
+      border-radius: 30px;
+      background: #f0f7f2;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .hero {
+      padding: 39px 0 22px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 9px 0 6px;
+      font: 800 clamp(28px, 4vw, 43px)/1.15 Manrope, sans-serif;
+      letter-spacing: -1.8px;
+    }
+
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .select {
+      min-width: 180px;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: white;
+      color: var(--ink);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(340px, 0.75fr);
+      gap: 17px;
+    }
+
+    .card {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .wealth {
+      position: relative;
+      overflow: hidden;
+      padding: 29px 30px;
+    }
+
+    .wealth::after {
+      position: absolute;
+      top: -115px;
+      right: -95px;
+      width: 225px;
+      height: 225px;
+      border-radius: 50%;
+      background: #eaf4ed;
+      content: "";
+    }
+
+    .wealth > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .big {
+      margin: 14px 0 5px;
+      font: 800 clamp(36px, 5vw, 57px)/1.15 Manrope, sans-serif;
+      letter-spacing: -2.5px;
+      overflow-wrap: anywhere;
+    }
+
+    .currency {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .change {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 17px;
+      padding: 9px 13px;
+      border-radius: 30px;
+      background: var(--mint);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .change.negative {
+      background: #fbebeb;
+      color: var(--red);
+    }
+
+    .wealth-foot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      margin-top: 27px;
+      padding-top: 21px;
+      border-top: 1px solid var(--line);
+    }
+
+    .mini {
+      min-width: 145px;
+    }
+
+    .mini span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .mini strong {
+      display: block;
+      margin-top: 6px;
+      font: 800 18px Manrope, sans-serif;
+      overflow-wrap: anywhere;
+    }
+
+    .story {
+      position: relative;
+      overflow: hidden;
+      padding: 27px 28px;
+      border: 0;
+      background: var(--dark-green);
+      color: white;
+    }
+
+    .story::after {
+      position: absolute;
+      top: -33px;
+      right: 17px;
+      color: rgba(255, 255, 255, 0.055);
+      content: "“";
+      font: 190px Georgia, serif;
+      pointer-events: none;
+    }
+
+    .lina {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .avatar {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: #d8eadf;
+      color: #174d37;
+      font: 800 16px Manrope, sans-serif;
+    }
+
+    .lina b {
+      display: block;
+      font: 800 15px Manrope, sans-serif;
+    }
+
+    .lina small {
+      display: block;
+      margin-top: 3px;
+      color: #b9d1c3;
+      font-size: 12px;
+    }
+
+    .story p {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      color: #f1f7f2;
+      font: 500 16px/1.7 Manrope, sans-serif;
+    }
+
+    .story .hint {
+      position: relative;
+      z-index: 1;
+      margin-top: 17px;
+      color: #b9d1c3;
+      font-size: 11px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin: 28px 0 13px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font: 800 18px Manrope, sans-serif;
+      letter-spacing: -0.5px;
+    }
+
+    .section-head span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .breakdown {
+      padding: 21px 23px;
+    }
+
+    .bar {
+      display: flex;
+      width: 100%;
+      height: 10px;
+      overflow: hidden;
+      margin: 17px 0 19px;
+      border-radius: 20px;
+      background: #edf1ed;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      min-width: 0;
+    }
+
+    .parts {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .part {
+      min-width: 0;
+      padding: 13px 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #f8f9f8;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+
+    .part:hover,
+    .part.active {
+      transform: translateY(-1px);
+      border-color: #a6c9b2;
+      background: #f1f8f3;
+    }
+
+    .part .name {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      margin-right: 6px;
+      border-radius: 50%;
+      vertical-align: middle;
+    }
+
+    .part strong {
+      display: block;
+      margin-top: 10px;
+      font: 800 14px Manrope, sans-serif;
+      overflow-wrap: anywhere;
+    }
+
+    .part small {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.4;
+    }
+
+    .detail {
+      display: none;
+      margin-top: 14px;
+      padding: 16px;
+      border: 1px solid #e2ebe4;
+      border-radius: 13px;
+      background: #f6f9f6;
+      color: #52645a;
+      font-size: 12px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    .detail.show {
+      display: block;
+    }
+
+    .detail strong {
+      color: var(--ink);
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+      gap: 17px;
+      margin-top: 17px;
+    }
+
+    .chart-card,
+    .movement-card {
+      padding: 22px 23px;
+    }
+
+    .chart {
+      display: block;
+      width: 100%;
+      height: 205px;
+      overflow: visible;
+    }
+
+    .chart-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .legend {
+      display: flex;
+      gap: 17px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .legend i {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      margin-right: 6px;
+      border-radius: 50%;
+    }
+
+    .movement {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+    }
+
+    .movement:last-child {
+      border-bottom: 0;
+    }
+
+    .movement b {
+      display: block;
+      font-size: 13px;
+    }
+
+    .movement small {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .movement .amount {
+      flex-shrink: 0;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .pos {
+      color: var(--green);
+    }
+
+    .neg {
+      color: var(--red);
+    }
+
+    .neutral {
+      color: var(--ink);
+    }
+
+    .reconciliation {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 17px;
+    }
+
+    .recon-item {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: white;
+    }
+
+    .recon-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .recon-item strong {
+      display: block;
+      margin-top: 7px;
+      font: 800 15px Manrope, sans-serif;
+      overflow-wrap: anywhere;
+    }
+
+    .footnote {
+      padding: 28px 0 36px;
+      color: #89958d;
+      font-size: 10px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .footnote b {
+      color: #69776e;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      z-index: 10;
+      transform: translateX(-50%);
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: white;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .toast.on {
+      opacity: 1;
+    }
+
+
+    .source-card { margin-top: 0; }
+    .source-intro, .source-note { margin: 0 0 14px; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .source-note { margin: 14px 0 0; }
+    .table-scroll { width: 100%; overflow-x: auto; }
+    .source-table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 12px; }
+    .source-table th { padding: 12px 10px; color: var(--muted); text-align: left; font-weight: 700; background: #f7f9f7; }
+    .source-table td { padding: 12px 10px; border-top: 1px solid var(--line); vertical-align: top; line-height: 1.5; }
+    .source-table td:first-child { white-space: nowrap; color: var(--green); font-weight: 700; }
+    .source-table td:last-child { white-space: nowrap; text-align: right; font-weight: 700; }
+    .source-table .source-positive { color: var(--green); }
+    .source-table .source-negative { color: var(--red); }
+    .source-table .source-neutral { color: var(--ink); }
+    .source-table tr.source-total { background: #f6f9f6; font-weight: 700; }
+    @media (max-width: 650px) { .source-table { min-width: 660px; } }
+
+    @media (max-width: 900px) {
+      .main-grid,
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .story {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .wrap {
+        width: min(100% - 30px, 100%);
+      }
+
+      .top {
+        min-height: 62px;
+      }
+
+      .brand {
+        font-size: 17px;
+      }
+
+      .mark {
+        width: 35px;
+        height: 35px;
+      }
+
+      .topright {
+        gap: 7px;
+        font-size: 10px;
+      }
+
+      .topright .pill {
+        display: none;
+      }
+
+      .hero {
+        display: block;
+        padding: 27px 0 17px;
+      }
+
+      .hero h1 {
+        font-size: 30px;
+      }
+
+      .sub {
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .controls {
+        justify-content: space-between;
+        margin-top: 17px;
+      }
+
+      .select {
+        min-width: 150px;
+      }
+
+      .wealth,
+      .story {
+        padding: 21px;
+      }
+
+      .big {
+        font-size: clamp(34px, 10vw, 46px);
+      }
+
+      .wealth-foot {
+        gap: 18px;
+      }
+
+      .mini {
+        min-width: 125px;
+        flex: 1;
+      }
+
+      .story p {
+        font-size: 14px;
+      }
+
+      .section-head {
+        align-items: flex-start;
+        margin-top: 23px;
+      }
+
+      .section-head h2 {
+        font-size: 16px;
+      }
+
+      .section-head span {
+        text-align: right;
+      }
+
+      .breakdown,
+      .chart-card,
+      .movement-card {
+        padding: 17px;
+      }
+
+      .parts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .part:last-child {
+        grid-column: auto;
+      }
+
+      .part strong {
+        font-size: 13px;
+      }
+
+      .reconciliation {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .chart {
+        height: 175px;
+      }
+    }
+
+    @media (max-width: 370px) {
+      .topright > span:first-child {
+        display: none;
+      }
+
+      .controls {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .select {
+        width: 100%;
+      }
+
+      .wealth-foot {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="wrap top">
+    <div class="brand">
+      <div class="mark">C</div>
+      CLEAR <span>INVEST</span>
+    </div>
+
+    <div class="topright">
+      <span>INTERACTIVE DEMO</span>
+      <span class="pill">100% fictional data</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Your investments. Finally clear.</div>
+        <h1>Hello, Alex. Here is what matters.</h1>
+        <p class="sub">See what happened to your investments, without the complexity.</p>
+      </div>
+
+      <div class="controls">
+        <label class="label" for="month">Selected month</label>
+        <select class="select" id="month" aria-label="Select month"></select>
+      </div>
+    </section>
+
+    <section class="main-grid">
+      <article class="card wealth">
+        <div class="label">Your portfolio value at month-end</div>
+
+        <div class="big" id="brl">R$0.00</div>
+        <div class="currency" id="usd">US$0.00 equivalent · 0.00 units</div>
+
+        <div class="change" id="change">↑ 0.00% net investment return this month</div>
+
+        <div class="wealth-foot">
+          <div class="mini">
+            <span>Monthly investment result (after fees)</span>
+            <strong id="result">R$0.00</strong>
+          </div>
+
+          <div class="mini">
+            <span>Portfolio value at start of month</span>
+            <strong id="previous">R$0.00</strong>
+          </div>
+
+          <div class="mini">
+            <span>Total portfolio change</span>
+            <strong id="total-change">R$0.00</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="card story">
+        <div class="lina">
+          <div class="avatar">L</div>
+          <div>
+            <b>Lina</b>
+            <small>Your statement guide</small>
+          </div>
+        </div>
+
+        <p id="narrative" aria-live="polite">Loading your summary...</p>
+
+        <div class="hint">
+          A simple explanation, based on your statement figures.
+        </div>
+      </article>
+    </section>
+
+    <div class="section-head">
+      <h2>What changed your portfolio value?</h2>
+      <span>Monthly contribution by factor</span>
+    </div>
+
+    <section class="card breakdown">
+      <div class="label">Breakdown of portfolio change</div>
+
+      <div class="bar" id="bar" aria-label="Monthly change by factor"></div>
+
+      <div class="parts" id="parts"></div>
+
+      <div class="detail" id="detail" aria-live="polite">
+        Select a component to see its explanation and calculation source.
+      </div>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="card chart-card">
+        <div class="section-head" style="margin:0 0 12px">
+          <h2>Your portfolio over the year</h2>
+          <span>12 months</span>
+        </div>
+
+        <svg
+          class="chart"
+          id="chart"
+          viewBox="0 0 620 190"
+          role="img"
+          aria-label="Portfolio value over twelve months"
+        ></svg>
+
+        <div class="chart-labels">
+          <span>Jan</span>
+          <span>Mar</span>
+          <span>May</span>
+          <span>Jul</span>
+          <span>Sep</span>
+          <span>Dec</span>
+        </div>
+
+        <div class="legend">
+          <span><i style="background:#176b4b"></i>Portfolio value (BRL)</span>
+        </div>
+        <div class="table-scroll" style="margin-top:14px">
+          <table class="source-table" aria-label="Monthly portfolio values, equivalent to the chart">
+            <caption style="text-align:left;padding:8px 0;color:var(--muted);font-size:11px">Monthly values (BRL), available as a table as well as a chart</caption>
+            <thead><tr><th>Month</th><th>Closing portfolio value (BRL)</th><th>Monthly investment result (BRL)</th></tr></thead>
+            <tbody id="chart-data-table"></tbody>
+          </table>
+        </div>
+        <p class="source-note">Download the fictional source ledger: <a href="movimentos.csv" download>movimentos.csv</a> · Independent reconciliation: <a href="conferencia_independente.xlsx" download>Excel workbook</a>.</p>
+      </article>
+
+      <article class="card movement-card">
+        <div class="section-head" style="margin:0 0 5px">
+          <h2>Monthly transactions</h2>
+          <span id="movement-month">—</span>
+        </div>
+
+        <div id="movements"></div>
+      </article>
+    </section>
+
+    <div class="section-head">
+      <h2>Statement source and calculation lines</h2>
+      <span id="source-month">Selected month</span>
+    </div>
+
+    <section class="card breakdown source-card" aria-label="Fictional monthly statement source lines">
+      <p class="source-intro">Every figure below is linked to a numbered line in Alex’s fictional statement. Asset and currency effects are calculated from the opening position and the month-end prices and exchange rates shown here.</p>
+      <div class="table-scroll">
+        <table class="source-table">
+          <thead><tr><th>Reference</th><th>Statement line</th><th>Source data / calculation</th><th>Impact (BRL)</th></tr></thead>
+          <tbody id="source-lines"></tbody>
+        </table>
+      </div>
+      <p class="source-note" id="source-method"></p>
+    </section>
+
+    <div class="section-head">
+      <h2>Monthly reconciliation</h2>
+      <span>Every component adds up</span>
+    </div>
+
+    <section class="reconciliation" aria-label="Monthly reconciliation">
+      <div class="recon-item">
+        <span>Opening portfolio value</span>
+        <strong id="recon-start">R$0.00</strong>
+      </div>
+
+      <div class="recon-item">
+        <span>Investment result after fees</span>
+        <strong id="recon-result">R$0.00</strong>
+      </div>
+
+      <div class="recon-item">
+        <span>Net cash flows</span>
+        <strong id="recon-flows">R$0.00</strong>
+      </div>
+
+      <div class="recon-item">
+        <span>Closing portfolio value</span>
+        <strong id="recon-end">R$0.00</strong>
+      </div>
+    </section>
+
+    <footer class="footnote">
+      <b>CLEAR INVEST</b> · Your investments. Finally clear.<br>
+      Demo environment. The investor, institution, units, transactions, fees, prices and exchange rates are entirely fictional.<br>
+      This is not an offer, financial service or investment recommendation.<br>
+      All figures are simulated for demonstration purposes.
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    "use strict";
+
+    // ============================================================
+    // CLEAR INVEST
+    // Fictional educational dataset.
+    //
+    // Accounting identity:
+    // Closing balance =
+    // Opening balance
+    // + asset performance
+    // + foreign exchange impact
+    // + deposits
+    // - withdrawals
+    // - fees
+    //
+    // Investment result after fees =
+    // Asset performance + FX impact - fees
+    //
+    // Total portfolio change =
+    // Investment result after fees + deposits - withdrawals
+    // ============================================================
+
+    const MONTHS = [
+      "January", "February", "March", "April",
+      "May", "June", "July", "August",
+      "September", "October", "November", "December"
+    ];
+
+    const COLORS = {
+      asset: "#176b4b",
+      fx: "#c69b52",
+      deposits: "#5b91c5",
+      withdrawals: "#9a83bd",
+      fees: "#d87979"
+    };
+
+    const LABELS = {
+      asset: "Asset performance",
+      fx: "FX impact",
+      deposits: "Deposits",
+      withdrawals: "Withdrawals",
+      fees: "Fees"
+    };
+
+    // Fictional month-end prices, exchange rates and cash movements.
+    // Prices are expressed in USD per unit.
+    // Exchange rates are BRL per USD.
+    const RAW_MONTHS = [
+      { price: 100.00, fx: 4.95, deposits: 2500, withdrawals: 0,   fees: 38 },
+      { price: 102.00, fx: 5.02, deposits: 0,    withdrawals: 450, fees: 39 },
+      { price: 99.50,  fx: 5.08, deposits: 1800, withdrawals: 0,   fees: 40 },
+      { price: 103.00, fx: 5.04, deposits: 0,    withdrawals: 0,   fees: 41 },
+      { price: 104.20, fx: 5.12, deposits: 0,    withdrawals: 700, fees: 42 },
+      { price: 101.80, fx: 5.19, deposits: 2200, withdrawals: 0,   fees: 42 },
+      { price: 105.00, fx: 5.15, deposits: 0,    withdrawals: 0,   fees: 43 },
+      { price: 106.50, fx: 5.22, deposits: 0,    withdrawals: 500, fees: 44 },
+      { price: 104.00, fx: 5.28, deposits: 1500, withdrawals: 0,   fees: 45 },
+      { price: 108.00, fx: 5.20, deposits: 0,    withdrawals: 0,   fees: 46 },
+      { price: 109.50, fx: 5.16, deposits: 0,    withdrawals: 900, fees: 47 },
+      { price: 112.00, fx: 5.24, deposits: 2000, withdrawals: 0,   fees: 48 }
+    ];
+
+    // ------------------------------------------------------------
+    // Formatting helpers
+    // ------------------------------------------------------------
+
+    const brl = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "BRL",
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    const usd = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    const numberFormat = new Intl.NumberFormat("en-US", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    function money(value) {
+      return brl.format(value);
+    }
+
+    function dollars(value) {
+      return usd.format(value);
+    }
+
+    function units(value) {
+      return numberFormat.format(value);
+    }
+
+    function signedMoney(value) {
+      if (value > 0) return "+" + money(value);
+      if (value < 0) return "−" + money(Math.abs(value));
+      return money(0);
+    }
+
+    function percentage(value) {
+      const sign = value > 0 ? "+" : "";
+      return sign + value.toFixed(2) + "%";
+    }
+
+    function directionWord(value) {
+      if (value > 0) return "increased";
+      if (value < 0) return "reduced";
+      return "did not change";
+    }
+
+    function gainOrLoss(value) {
+      if (value > 0) return "a gain";
+      if (value < 0) return "a loss";
+      return "no gain or loss";
+    }
+
+    function element(id) {
+      return document.getElementById(id);
+    }
+
+    // ------------------------------------------------------------
+    // Build the complete twelve-month accounting dataset.
+    // ------------------------------------------------------------
+
+    function roundBRL(value) {
+      return Math.round((value + Number.EPSILON) * 100) / 100;
+    }
+
+    function buildDataset() {
+      const records = [];
+      let openingUnits = 1000;
+      let openingPrice = 100;
+      let openingFX = 4.95;
+      let openingBalance = roundBRL(openingUnits * openingPrice * openingFX);
+
+      RAW_MONTHS.forEach((row, index) => {
+        const closingPrice = row.price;
+        const closingFX = row.fx;
+        // Sequential decomposition: price effect first at the opening FX rate,
+        // then FX effect on the repriced opening units. This convention is disclosed below.
+        const assetEffect = roundBRL(
+          openingUnits * (closingPrice - openingPrice) * openingFX
+        );
+        const fxEffect = roundBRL(
+          openingUnits * closingPrice * (closingFX - openingFX)
+        );
+        const deposits = roundBRL(row.deposits);
+        const withdrawals = roundBRL(row.withdrawals);
+        const fees = roundBRL(row.fees);
+        const investmentResult = roundBRL(assetEffect + fxEffect - fees);
+        const netCashFlows = roundBRL(deposits - withdrawals);
+        const totalChange = roundBRL(investmentResult + netCashFlows);
+        const closingBalance = roundBRL(openingBalance + totalChange);
+        const closingUnits = closingBalance / (closingPrice * closingFX);
+        const monthlyReturn = openingBalance === 0 ? 0 : (investmentResult / openingBalance) * 100;
+        const prefix = `ST-${String(index + 1).padStart(3, "0")}`;
+        const sources = {
+          opening: `${prefix}-001`, asset: `${prefix}-002`, fx: `${prefix}-003`,
+          deposits: `${prefix}-004`, withdrawals: `${prefix}-005`,
+          fees: `${prefix}-006`, closing: `${prefix}-007`
+        };
+        const record = {
+          index, month: MONTHS[index], openingBalance, closingBalance,
+          openingUnits, closingUnits, openingPrice, closingPrice, openingFX, closingFX,
+          assetEffect, fxEffect, deposits, withdrawals, fees, investmentResult,
+          netCashFlows, totalChange, monthlyReturn, sources
+        };
+        record.statementLines = [
+          { ref: sources.opening, label: "Opening portfolio position", basis: `${units(openingUnits)} units × ${dollars(openingPrice)} × ${numberFormat.format(openingFX)} BRL/USD`, impact: null, type: "balance" },
+          { ref: sources.asset, label: "Asset price effect", basis: `${units(openingUnits)} opening units × (${dollars(closingPrice)} − ${dollars(openingPrice)}) × ${numberFormat.format(openingFX)} opening BRL/USD`, impact: assetEffect, type: "effect" },
+          { ref: sources.fx, label: "Foreign-exchange effect", basis: `${units(openingUnits)} opening units × ${dollars(closingPrice)} × (${numberFormat.format(closingFX)} − ${numberFormat.format(openingFX)}) BRL/USD`, impact: fxEffect, type: "effect" },
+          { ref: sources.deposits, label: "Deposits", basis: "Cash added during the month; excluded from investment return", impact: deposits, type: "flow" },
+          { ref: sources.withdrawals, label: "Withdrawals", basis: "Cash withdrawn during the month; excluded from investment return", impact: -withdrawals, type: "flow" },
+          { ref: sources.fees, label: "Fees", basis: "Fee deducted during the month", impact: -fees, type: "fee" },
+          { ref: sources.closing, label: "Closing portfolio position", basis: `${units(closingUnits)} units × ${dollars(closingPrice)} × ${numberFormat.format(closingFX)} BRL/USD`, impact: null, type: "balance" }
+        ];
+        records.push(record);
+        openingBalance = closingBalance;
+        openingUnits = closingUnits;
+        openingPrice = closingPrice;
+        openingFX = closingFX;
+      });
+      return records;
+    }
+
+    const DATA = buildDataset();
+
+    // ------------------------------------------------------------
+    // Validation of the accounting identity.
+    // ------------------------------------------------------------
+
+    function validateDataset() {
+      DATA.forEach((d) => {
+        const calculatedClosing =
+          d.openingBalance +
+          d.assetEffect +
+          d.fxEffect +
+          d.deposits -
+          d.withdrawals -
+          d.fees;
+
+        const difference =
+          Math.abs(calculatedClosing - d.closingBalance);
+
+        if (difference > 0.000001) {
+          throw new Error(
+            `Accounting reconciliation failed for ${d.month}.`
+          );
+        }
+
+        const calculatedResult =
+          d.assetEffect + d.fxEffect - d.fees;
+
+        if (Math.abs(calculatedResult - d.investmentResult) > 0.000001) {
+          throw new Error(
+            `Investment result reconciliation failed for ${d.month}.`
+          );
+        }
+
+        const calculatedChange =
+          d.investmentResult + d.deposits - d.withdrawals;
+
+        if (Math.abs(calculatedChange - d.totalChange) > 0.000001) {
+          throw new Error(
+            `Total change reconciliation failed for ${d.month}.`
+          );
+        }
+
+        if (Math.abs(d.closingBalance - roundBRL(d.openingBalance + d.totalChange)) > 0.001) {
+          throw new Error(`Cent-level closing balance check failed for ${d.month}.`);
+        }
+        if (d.statementLines.length !== 7 || Object.values(d.sources).some((ref) => !ref)) {
+          throw new Error(`Statement traceability check failed for ${d.month}.`);
+        }
+      });
+    }
+
+    validateDataset();
+
+    // Validate that the 12-month statement has unique, complete source references.
+    (function validateSourceReferences() {
+      const refs = DATA.flatMap((d) => Object.values(d.sources));
+      if (DATA.length !== 12 || new Set(refs).size !== refs.length || refs.length !== 84) {
+        throw new Error("The statement must contain 12 months and 84 unique source references.");
+      }
+    })();
+
+    // ------------------------------------------------------------
+    // Three-sentence explanation written by Lina.
+    // ------------------------------------------------------------
+
+    function createNarrative(d) {
+      const sentence1 = `Your portfolio ended ${d.month} at ${money(d.closingBalance)} (${dollars(d.closingBalance / d.closingFX)} equivalent), compared with ${money(d.openingBalance)} at the start of the month.`;
+      const sentence2 = `The investment result after ${money(d.fees)} in fees was ${gainOrLoss(d.investmentResult)} of ${money(Math.abs(d.investmentResult))}: asset prices ${directionWord(d.assetEffect)} value by ${money(Math.abs(d.assetEffect))} and exchange rates ${directionWord(d.fxEffect)} value by ${money(Math.abs(d.fxEffect))}.`;
+      const sentence3 = `You deposited ${money(d.deposits)} and withdrew ${money(d.withdrawals)}; these cash flows are separate from investment performance, making the total portfolio change ${signedMoney(d.totalChange)}.`;
+      return `${sentence1} ${sentence2} ${sentence3}`;
+    }
+
+    // ------------------------------------------------------------
+    // Main dashboard rendering.
+    // ------------------------------------------------------------
+
+    function render() {
+      const selectedIndex = Number(element("month").value);
+      const d = DATA[selectedIndex];
+
+      if (!d) return;
+
+      // Main balance.
+      element("brl").textContent = money(d.closingBalance);
+
+      // USD equivalent and units, both with exactly two decimals.
+      element("usd").textContent =
+        `${dollars(d.closingBalance / d.closingFX)} equivalent at ${numberFormat.format(d.closingFX)} BRL/USD · ${units(d.closingUnits)} units`;
+
+      // Investment return excludes deposits and withdrawals.
+      const returnValue = d.monthlyReturn;
+      const changeElement = element("change");
+
+      changeElement.textContent =
+        `${returnValue >= 0 ? "↑" : "↓"} ` +
+        `${percentage(returnValue)} net investment return this month`;
+
+      changeElement.className =
+        "change" + (returnValue < 0 ? " negative" : "");
+
+      // Monthly result after fees.
+      element("result").textContent = signedMoney(d.investmentResult);
+      element("result").className =
+        d.investmentResult < 0 ? "neg" :
+        d.investmentResult > 0 ? "pos" : "neutral";
+
+      element("previous").textContent = money(d.openingBalance);
+
+      element("total-change").textContent =
+        signedMoney(d.totalChange);
+
+      element("total-change").className =
+        d.totalChange < 0 ? "neg" :
+        d.totalChange > 0 ? "pos" : "neutral";
+
+      // Lina's explanation.
+      element("narrative").textContent = createNarrative(d);
+
+      // Monthly sections.
+      element("movement-month").textContent = d.month;
+
+      renderBreakdown(d);
+      renderMovements(d);
+      renderStatementLines(d);
+      renderReconciliation(d);
+      renderChartDataTable();
+      drawChart(selectedIndex);
+    }
+
+    // ------------------------------------------------------------
+    // Breakdown cards and proportional bar.
+    // ------------------------------------------------------------
+
+    function renderBreakdown(d) {
+      const components = [
+        { key: "asset", value: d.assetEffect },
+        { key: "fx", value: d.fxEffect },
+        { key: "deposits", value: d.deposits },
+        { key: "withdrawals", value: -d.withdrawals },
+        { key: "fees", value: -d.fees }
+      ];
+
+      const absoluteTotal =
+        components.reduce((sum, item) => sum + Math.abs(item.value), 0);
+
+      const safeTotal = absoluteTotal || 1;
+
+      element("bar").innerHTML = components.map((item) => {
+        const width = (Math.abs(item.value) / safeTotal) * 100;
+
+        return `
+          <span
+            style="
+              width:${width}%;
+              background:${COLORS[item.key]};
+            "
+            title="${LABELS[item.key]}: ${money(item.value)}"
+          ></span>
+        `;
+      }).join("");
+
+      element("parts").innerHTML = components.map((item) => {
+        const valueClass =
+          item.value < 0 ? "neg" :
+          item.value > 0 ? "pos" : "neutral";
+
+        let description = "No impact this month.";
+
+        if (item.value > 0) {
+          description = "Increased portfolio value.";
+        } else if (item.value < 0) {
+          description = "Reduced portfolio value.";
+        }
+
+        return `
+          <button
+            class="part"
+            type="button"
+            data-key="${item.key}"
+            aria-label="View details for ${LABELS[item.key]}"
+          >
+            <span
+              class="dot"
+              style="background:${COLORS[item.key]}"
+            ></span>
+            <span class="name">${LABELS[item.key]}</span>
+            <strong class="${valueClass}">${signedMoney(item.value)}</strong>
+            <small>${description}</small>
+          </button>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".part").forEach((button) => {
+        button.addEventListener("click", () => {
+          showComponentDetail(button.dataset.key, d);
+        });
+      });
+
+      element("detail").className = "detail";
+      element("detail").textContent =
+        "Select a component to see its calculation and the corresponding fictional statement reference.";
+    }
+
+    // ------------------------------------------------------------
+    // Traceability: each component identifies its source line.
+    // ------------------------------------------------------------
+
+    function showComponentDetail(key, d) {
+      const details = {
+        asset: `
+          <strong>Asset performance: ${signedMoney(d.assetEffect)}</strong><br>
+          Calculation: opening units × (closing unit price − opening unit price) × opening exchange rate.<br>
+          Opening units: ${units(d.openingUnits)}.<br>
+          Opening price: ${dollars(d.openingPrice)}.<br>
+          Closing price: ${dollars(d.closingPrice)}.<br>
+          Opening exchange rate: ${numberFormat.format(d.openingFX)} BRL/USD.<br>
+          Source statement line: ${d.sources.asset}.<br>
+          Opening position reference: ${d.sources.opening}.
+        `,
+
+        fx: `
+          <strong>FX impact: ${signedMoney(d.fxEffect)}</strong><br>
+          Calculation: opening units × closing unit price × (closing exchange rate − opening exchange rate).<br>
+          Opening units: ${units(d.openingUnits)}.<br>
+          Closing price: ${dollars(d.closingPrice)}.<br>
+          Opening exchange rate: ${numberFormat.format(d.openingFX)} BRL/USD.<br>
+          Closing exchange rate: ${numberFormat.format(d.closingFX)} BRL/USD.<br>
+          Source statement line: ${d.sources.fx}.
+        `,
+
+        deposits: `
+          <strong>Deposits: ${money(d.deposits)}</strong><br>
+          Cash added to the portfolio during ${d.month}.<br>
+          Source statement line: ${d.sources.deposits}.<br>
+          Deposits increase the portfolio balance but are not investment returns.
+        `,
+
+        withdrawals: `
+          <strong>Withdrawals: ${money(d.withdrawals)}</strong><br>
+          Cash withdrawn from the portfolio during ${d.month}.<br>
+          Source statement line: ${d.sources.withdrawals}.<br>
+          Withdrawals reduce the portfolio balance but are not investment losses.
+        `,
+
+        fees: `
+          <strong>Fees: ${money(d.fees)}</strong><br>
+          Management fees deducted during ${d.month}.<br>
+          Source statement line: ${d.sources.fees}.<br>
+          Fees reduce the investment result and the closing portfolio balance.
+        `
+      };
+
+      const detail = element("detail");
+
+      detail.innerHTML =
+        details[key] +
+        `<br><br><em>All statement references and figures are fictional and created exclusively for this demonstration.</em>`;
+
+      detail.className = "detail show";
+
+      document.querySelectorAll(".part").forEach((button) => {
+        button.classList.toggle(
+          "active",
+          button.dataset.key === key
+        );
+      });
+    }
+
+    // ------------------------------------------------------------
+    // Monthly transaction list.
+    // ------------------------------------------------------------
+
+    function renderMovements(d) {
+      const movements = [
+        {
+          name: "Deposit",
+          description: "Cash added to portfolio",
+          amount: d.deposits,
+          reference: d.sources.deposits
+        },
+        {
+          name: "Withdrawal",
+          description: "Cash withdrawn from portfolio",
+          amount: -d.withdrawals,
+          reference: d.sources.withdrawals
+        },
+        {
+          name: "Management fee",
+          description: "Fee deducted from portfolio",
+          amount: -d.fees,
+          reference: d.sources.fees
+        }
+      ];
+
+      element("movements").innerHTML = movements.map((item) => {
+        const amountClass =
+          item.amount > 0 ? "pos" :
+          item.amount < 0 ? "neg" : "neutral";
+
+        return `
+          <div class="movement">
+            <div>
+              <b>${item.name}</b>
+              <small>${item.description}</small>
+              <small>Source: ${item.reference}</small>
+            </div>
+            <span class="amount ${amountClass}">
+              ${signedMoney(item.amount)}
+            </span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ------------------------------------------------------------
+    // Auditable fictional statement lines for the selected month.
+    // ------------------------------------------------------------
+
+    function renderStatementLines(d) {
+      element("source-month").textContent = d.month;
+      element("source-lines").innerHTML = d.statementLines.map((line) => {
+        const value = line.impact === null ? (line.type === "balance" && line.ref === d.sources.opening ? money(d.openingBalance) : money(d.closingBalance)) : signedMoney(line.impact);
+        const cls = line.impact > 0 ? "source-positive" : line.impact < 0 ? "source-negative" : "source-neutral";
+        return `<tr class="${line.type === "balance" ? "source-total" : ""}">
+          <td>${line.ref}</td><td>${line.label}</td><td>${line.basis}</td><td class="${cls}">${value}</td>
+        </tr>`;
+      }).join("");
+      element("source-method").textContent =
+        `Method: asset price effect is calculated first using the opening exchange rate; the currency effect is then calculated on the repriced opening units. The closing balance equals opening balance + asset effect + FX effect + deposits − withdrawals − fees. The USD figure is only a BRL balance equivalent at the displayed month-end exchange rate, not a separate USD holding. All data and statement lines are fictional.`;
+    }
+
+    // ------------------------------------------------------------
+    // Reconciliation display.
+    // ------------------------------------------------------------
+
+    function renderReconciliation(d) {
+      element("recon-start").textContent =
+        money(d.openingBalance);
+
+      element("recon-result").textContent =
+        signedMoney(d.investmentResult);
+
+      element("recon-flows").textContent =
+        signedMoney(d.netCashFlows);
+
+      element("recon-end").textContent =
+        money(d.closingBalance);
+    }
+
+    // Text alternative for the chart: all 12 monthly values are available in a data table.
+    function renderChartDataTable() {
+      element("chart-data-table").innerHTML = DATA.map((d) => `
+        <tr><td>${d.month}</td><td>${money(d.closingBalance)}</td><td>${signedMoney(d.investmentResult)}</td></tr>
+      `).join("");
+    }
+
+    // ------------------------------------------------------------
+    // Portfolio chart.
+    // ------------------------------------------------------------
+
+    function drawChart(selectedIndex) {
+      const svg = element("chart");
+
+      const values = DATA.map((d) => d.closingBalance);
+
+      const minValue = Math.min(...values);
+      const maxValue = Math.max(...values);
+
+      const range = maxValue - minValue || 1;
+
+      const left = 22;
+      const right = 598;
+      const top = 18;
+      const bottom = 164;
+
+      const x = (index) =>
+        left + index * ((right - left) / (values.length - 1));
+
+      const y = (value) =>
+        bottom - ((value - minValue) / range) * (bottom - top);
+
+      const points = values.map((value, index) =>
+        `${x(index)},${y(value)}`
+      ).join(" ");
+
+      const areaPoints =
+        `${left},${bottom} ${points} ${right},${bottom}`;
+
+      const gridLines = [35, 95, 155].map((lineY) => `
+        <line
+          x1="12"
+          x2="608"
+          y1="${lineY}"
+          y2="${lineY}"
+          stroke="#edf1ed"
+          stroke-dasharray="3 5"
+        />
+      `).join("");
+
+      const circles = values.map((value, index) => {
+        const selected = index === selectedIndex;
+
+        return `
+          <circle
+            cx="${x(index)}"
+            cy="${y(value)}"
+            r="${selected ? 6 : 3.5}"
+            fill="${selected ? COLORS.fx : COLORS.asset}"
+            stroke="white"
+            stroke-width="2"
+          >
+            <title>
+              ${MONTHS[index]}: ${money(value)}
+            </title>
+          </circle>
+        `;
+      }).join("");
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient
+            id="portfolioArea"
+            x1="0"
+            x2="0"
+            y1="0"
+            y2="1"
+          >
+            <stop
+              offset="0%"
+              stop-color="${COLORS.asset}"
+              stop-opacity="0.18"
+            />
+            <stop
+              offset="100%"
+              stop-color="${COLORS.asset}"
+              stop-opacity="0"
+            />
+          </linearGradient>
+        </defs>
+
+        ${gridLines}
+
+        <polygon
+          points="${areaPoints}"
+          fill="url(#portfolioArea)"
+        />
+
+        <polyline
+          points="${points}"
+          fill="none"
+          stroke="${COLORS.asset}"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        ${circles}
+      `;
+    }
+
+    // ------------------------------------------------------------
+    // Initialize the month selector and dashboard.
+    // ------------------------------------------------------------
+
+    function initialize() {
+      const selector = element("month");
+
+      selector.innerHTML = MONTHS.map((month, index) => `
+        <option value="${index}">${month}</option>
+      `).join("");
+
+      // December is selected by default.
+      selector.value = "11";
+
+      selector.addEventListener("change", render);
+
+      render();
+    }
+
+    initialize();
+  </script>
+</body>
+</html>
+

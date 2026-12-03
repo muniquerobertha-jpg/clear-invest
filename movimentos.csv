@@ -1,0 +1,85 @@
+﻿id,profile,date,type,quantity,unit_price,currency,applied_fx_brl_per_usd,fee_brl,amount_brl,notes
+ST-001-001,Alex,2026-01-28,opening_position,1000.0,100.0,USD,4.95,0,495000.0,Opening units × opening USD price × opening BRL/USD rate
+ST-001-002,Alex,2026-01-28,asset_effect,1000.0,100.0,USD,4.95,0,0.0,Opening units × (closing price − opening price) × opening FX
+ST-001-003,Alex,2026-01-28,fx_effect,1000.0,100.0,USD,4.95,0,0.0,Opening units × closing price × (closing FX − opening FX)
+ST-001-004,Alex,2026-01-28,deposit,,,BRL,1,0,2500,Month-end cash flow; excluded from investment return
+ST-001-005,Alex,2026-01-28,withdrawal,,,BRL,1,0,0,Month-end cash flow; excluded from investment return
+ST-001-006,Alex,2026-01-28,fee,,,BRL,1,38,-38,Fee deducted; reflected in investment result
+ST-001-007,Alex,2026-01-28,closing_position,1004.9737373737373,100.0,USD,4.95,0,497462.0,Closing balance ÷ closing USD price ÷ closing FX
+ST-002-001,Alex,2026-02-28,opening_position,1004.9737373737373,100.0,USD,4.95,0,497462.0,Opening units × opening USD price × opening BRL/USD rate
+ST-002-002,Alex,2026-02-28,asset_effect,1004.9737373737373,102.0,USD,4.95,0,9949.24,Opening units × (closing price − opening price) × opening FX
+ST-002-003,Alex,2026-02-28,fx_effect,1004.9737373737373,102.0,USD,5.02,0,7175.51,Opening units × closing price × (closing FX − opening FX)
+ST-002-004,Alex,2026-02-28,deposit,,,BRL,1,0,0,Month-end cash flow; excluded from investment return
+ST-002-005,Alex,2026-02-28,withdrawal,,,BRL,1,0,-450,Month-end cash flow; excluded from investment return
+ST-002-006,Alex,2026-02-28,fee,,,BRL,1,39,-39,Fee deducted; reflected in investment result
+ST-002-007,Alex,2026-02-28,closing_position,1004.0187290055466,102.0,USD,5.02,0,514097.75,Closing balance ÷ closing USD price ÷ closing FX
+ST-003-001,Alex,2026-03-28,opening_position,1004.0187290055466,102.0,USD,5.02,0,514097.75,Opening units × opening USD price × opening BRL/USD rate
+ST-003-002,Alex,2026-03-28,asset_effect,1004.0187290055466,99.5,USD,5.02,0,-12600.44,Opening units × (closing price − opening price) × opening FX
+ST-003-003,Alex,2026-03-28,fx_effect,1004.0187290055466,99.5,USD,5.08,0,5993.99,Opening units × closing price × (closing FX − opening FX)
+ST-003-004,Alex,2026-03-28,deposit,,,BRL,1,0,1800,Month-end cash flow; excluded from investment return
+ST-003-005,Alex,2026-03-28,withdrawal,,,BRL,1,0,0,Month-end cash flow; excluded from investment return
+ST-003-006,Alex,2026-03-28,fee,,,BRL,1,40,-40,Fee deducted; reflected in investment result
+ST-003-007,Alex,2026-03-28,closing_position,1007.5006924385708,99.5,USD,5.08,0,509251.3,Closing balance ÷ closing USD price ÷ closing FX
+ST-004-001,Alex,2026-04-28,opening_position,1007.5006924385708,99.5,USD,5.08,0,509251.3,Opening units × opening USD price × opening BRL/USD rate
+ST-004-002,Alex,2026-04-28,asset_effect,1007.5006924385708,103.0,USD,5.08,0,17913.36,Opening units × (closing price − opening price) × opening FX
+ST-004-003,Alex,2026-04-28,fx_effect,1007.5006924385708,103.0,USD,5.04,0,-4150.9,Opening units × closing price × (closing FX − opening FX)
+ST-004-004,Alex,2026-04-28,deposit,,,BRL,1,0,0,Month-end cash flow; excluded from investment return
+ST-004-005,Alex,2026-04-28,withdrawal,,,BRL,1,0,0,Month-end cash flow; excluded from investment return
+ST-004-006,Alex,2026-04-28,fee,,,BRL,1,41,-41,Fee deducted; reflected in investment result
+ST-004-007,Alex,2026-04-28,closing_position,1007.4217136692865,103.0,USD,5.04,0,522972.76,Closing balance ÷ closing USD price ÷ closing FX
+ST-005-001,Alex,2026-05-28,opening_position,1007.4217136692865,103.0,USD,5.04,0,522972.76,Opening units × opening USD price × opening BRL/USD rate
+ST-005-002,Alex,2026-05-28,asset_effect,1007.4217136692865,104.2,USD,5.04,0,6092.89,Opening units × (closing price − opening price) × opening FX
+ST-005-003,Alex,2026-05-28,fx_effect,1007.4217136692865,104.2,USD,5.12,0,8397.87,Opening units × closing price × (closing FX − opening FX)
+ST-005-004,Alex,2026-05-28,deposit,,,BRL,1,0,0,Month-end cash flow; excluded from investment return
+ST-005-005,Alex,2026-05-28,withdrawal,,,BRL,1,0,-700,Month-end cash flow; excluded from investment return
+ST-005-006,Alex,2026-05-28,fee,,,BRL,1,42,-42,Fee deducted; reflected in investment result
+ST-005-007,Alex,2026-05-28,closing_position,1006.0309201055662,104.2,USD,5.12,0,536721.52,Closing balance ÷ closing USD price ÷ closing FX
+ST-006-001,Alex,2026-06-28,opening_position,1006.0309201055662,104.2,USD,5.12,0,536721.52,Opening units × opening USD price × opening BRL/USD rate
+ST-006-002,Alex,2026-06-28,asset_effect,1006.0309201055662,101.8,USD,5.12,0,-12362.11,Opening units × (closing price − opening price) × opening FX
+ST-006-003,Alex,2026-06-28,fx_effect,1006.0309201055662,101.8,USD,5.19,0,7168.98,Opening units × closing price × (closing FX − opening FX)
+ST-006-004,Alex,2026-06-28,deposit,,,BRL,1,0,2200,Month-end cash flow; excluded from investment return
+ST-006-005,Alex,2026-06-28,withdrawal,,,BRL,1,0,0,Month-end cash flow; excluded from investment return
+ST-006-006,Alex,2026-06-28,fee,,,BRL,1,42,-42,Fee deducted; reflected in investment result
+ST-006-007,Alex,2026-06-28,closing_position,1010.1153987379388,101.8,USD,5.19,0,533686.39,Closing balance ÷ closing USD price ÷ closing FX
+ST-007-001,Alex,2026-07-28,opening_position,1010.1153987379388,101.8,USD,5.19,0,533686.39,Opening units × opening USD price × opening BRL/USD rate
+ST-007-002,Alex,2026-07-28,asset_effect,1010.1153987379388,105.0,USD,5.19,0,16776.0,Opening units × (closing price − opening price) × opening FX
+ST-007-003,Alex,2026-07-28,fx_effect,1010.1153987379388,105.0,USD,5.15,0,-4242.48,Opening units × closing price × (closing FX − opening FX)
+ST-007-004,Alex,2026-07-28,deposit,,,BRL,1,0,0,Month-end cash flow; excluded from investment return
+ST-007-005,Alex,2026-07-28,withdrawal,,,BRL,1,0,0,Month-end cash flow; excluded from investment return
+ST-007-006,Alex,2026-07-28,fee,,,BRL,1,43,-43,Fee deducted; reflected in investment result
+ST-007-007,Alex,2026-07-28,closing_position,1010.035894590846,105.0,USD,5.15,0,546176.91,Closing balance ÷ closing USD price ÷ closing FX
+ST-008-001,Alex,2026-08-28,opening_position,1010.035894590846,105.0,USD,5.15,0,546176.91,Opening units × opening USD price × opening BRL/USD rate
+ST-008-002,Alex,2026-08-28,asset_effect,1010.035894590846,106.5,USD,5.15,0,7802.53,Opening units × (closing price − opening price) × opening FX
+ST-008-003,Alex,2026-08-28,fx_effect,1010.035894590846,106.5,USD,5.22,0,7529.82,Opening units × closing price × (closing FX − opening FX)
+ST-008-004,Alex,2026-08-28,deposit,,,BRL,1,0,0,Month-end cash flow; excluded from investment return
+ST-008-005,Alex,2026-08-28,withdrawal,,,BRL,1,0,-500,Month-end cash flow; excluded from investment return
+ST-008-006,Alex,2026-08-28,fee,,,BRL,1,44,-44,Fee deducted; reflected in investment result
+ST-008-007,Alex,2026-08-28,closing_position,1009.0573633371109,106.5,USD,5.22,0,560965.26,Closing balance ÷ closing USD price ÷ closing FX
+ST-009-001,Alex,2026-09-28,opening_position,1009.0573633371109,106.5,USD,5.22,0,560965.26,Opening units × opening USD price × opening BRL/USD rate
+ST-009-002,Alex,2026-09-28,asset_effect,1009.0573633371109,104.0,USD,5.22,0,-13168.2,Opening units × (closing price − opening price) × opening FX
+ST-009-003,Alex,2026-09-28,fx_effect,1009.0573633371109,104.0,USD,5.28,0,6296.52,Opening units × closing price × (closing FX − opening FX)
+ST-009-004,Alex,2026-09-28,deposit,,,BRL,1,0,1500,Month-end cash flow; excluded from investment return
+ST-009-005,Alex,2026-09-28,withdrawal,,,BRL,1,0,0,Month-end cash flow; excluded from investment return
+ST-009-006,Alex,2026-09-28,fee,,,BRL,1,45,-45,Fee deducted; reflected in investment result
+ST-009-007,Alex,2026-09-28,closing_position,1011.7070585664335,104.0,USD,5.28,0,555548.58,Closing balance ÷ closing USD price ÷ closing FX
+ST-010-001,Alex,2026-10-28,opening_position,1011.7070585664335,104.0,USD,5.28,0,555548.58,Opening units × opening USD price × opening BRL/USD rate
+ST-010-002,Alex,2026-10-28,asset_effect,1011.7070585664335,108.0,USD,5.28,0,21367.25,Opening units × (closing price − opening price) × opening FX
+ST-010-003,Alex,2026-10-28,fx_effect,1011.7070585664335,108.0,USD,5.2,0,-8741.15,Opening units × closing price × (closing FX − opening FX)
+ST-010-004,Alex,2026-10-28,deposit,,,BRL,1,0,0,Month-end cash flow; excluded from investment return
+ST-010-005,Alex,2026-10-28,withdrawal,,,BRL,1,0,0,Month-end cash flow; excluded from investment return
+ST-010-006,Alex,2026-10-28,fee,,,BRL,1,46,-46,Fee deducted; reflected in investment result
+ST-010-007,Alex,2026-10-28,closing_position,1011.6251424501424,108.0,USD,5.2,0,568128.68,Closing balance ÷ closing USD price ÷ closing FX
+ST-011-001,Alex,2026-11-28,opening_position,1011.6251424501424,108.0,USD,5.2,0,568128.68,Opening units × opening USD price × opening BRL/USD rate
+ST-011-002,Alex,2026-11-28,asset_effect,1011.6251424501424,109.5,USD,5.2,0,7890.68,Opening units × (closing price − opening price) × opening FX
+ST-011-003,Alex,2026-11-28,fx_effect,1011.6251424501424,109.5,USD,5.16,0,-4430.92,Opening units × closing price × (closing FX − opening FX)
+ST-011-004,Alex,2026-11-28,deposit,,,BRL,1,0,0,Month-end cash flow; excluded from investment return
+ST-011-005,Alex,2026-11-28,withdrawal,,,BRL,1,0,-900,Month-end cash flow; excluded from investment return
+ST-011-006,Alex,2026-11-28,fee,,,BRL,1,47,-47,Fee deducted; reflected in investment result
+ST-011-007,Alex,2026-11-28,closing_position,1009.9490991469328,109.5,USD,5.16,0,570641.44,Closing balance ÷ closing USD price ÷ closing FX
+ST-012-001,Alex,2026-12-28,opening_position,1009.9490991469328,109.5,USD,5.16,0,570641.44,Opening units × opening USD price × opening BRL/USD rate
+ST-012-002,Alex,2026-12-28,asset_effect,1009.9490991469328,112.0,USD,5.16,0,13028.34,Opening units × (closing price − opening price) × opening FX
+ST-012-003,Alex,2026-12-28,fx_effect,1009.9490991469328,112.0,USD,5.24,0,9049.14,Opening units × closing price × (closing FX − opening FX)
+ST-012-004,Alex,2026-12-28,deposit,,,BRL,1,0,2000,Month-end cash flow; excluded from investment return
+ST-012-005,Alex,2026-12-28,withdrawal,,,BRL,1,0,0,Month-end cash flow; excluded from investment return
+ST-012-006,Alex,2026-12-28,fee,,,BRL,1,48,-48,Fee deducted; reflected in investment result
+ST-012-007,Alex,2026-12-28,closing_position,1013.2751499454745,112.0,USD,5.24,0,594670.92,Closing balance ÷ closing USD price ÷ closing FX
